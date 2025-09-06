@@ -13,7 +13,13 @@ const keycloak = new Keycloak(keycloakConfig);
 
 const App: React.FC = () => {
   return (
-    <ReactKeycloakProvider authClient={keycloak}>
+    <ReactKeycloakProvider
+      authClient={keycloak}
+      initOptions={{
+        // Enable Authorization Code Flow with PKCE (S256)
+        pkceMethod: 'S256'
+      }}
+    >
       <div className="App">
         <ReportPage />
       </div>
